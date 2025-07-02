@@ -1,0 +1,45 @@
+server:
+  port: 8888
+
+spring:
+  # 数据库配置
+  datasource:
+    # 数据源类型
+    type: com.zaxxer.hikari.HikariDataSource
+    # 数据库驱动
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/eduai_platform?serverTimezone=GMT%2B8&characterEncoding=utf-8&useSSL=false
+    username: root
+    password: root
+    
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+# MyBatis配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.back.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# JWT配置
+jwt:
+  secret: c2VjcmV0X2tleV9mb3Jfand0X2F1dGhlbnRpY2F0aW9uX2V4YW1wbGVfc2VjcmV0X2tleV9mb3Jfand0X2F1dGhlbnRpY2F0aW9uX2V4YW1wbGVfc2VjcmV0X2tleV9mb3Jfand0X2F1dGhlbnRpY2F0aW9uX2V4YW1wbGU=
+  expiration: 3600000 # 1小时，单位毫秒
+  header: Authorization
+  tokenPrefix: Bearer 
+
+file:
+  upload:
+    path: E:/软件杯/uploads
+
+# DeepSeek API配置
+deepseek:
+  api-key: sk-
+  api-url: https://api.deepseek.com/v1/chat/completions
+  model: deepseek-chat
+  max-tokens: 2000
+  temperature: 0.7

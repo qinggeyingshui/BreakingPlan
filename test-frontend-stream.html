@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>流式输出测试</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>流式输出测试</h1>
+    <div id="output"></div>
+    <button onclick="testStream()">测试流式输出</button>
+    
+    <script>
+        async function testStream() {
+            const output = document.getElementById('output');
+            output.innerHTML = '';
+            
+            try {
+                const response = await fetch('http://localhost:8888/api/chat/stream', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'text/event-stream',
+                    },
+                    body: JSON.stringify({
+                        message: '技能培训资源推荐',
+                        hollandCode: null
+                    })
+                });
+                
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+                
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    
+                    buffer += decoder.decode(value, { stream: true });
+                    const lines = buffer.split('\n');
+                    buffer = lines.pop() || '';
+                    
+                    for (const line of lines) {
+                        const trimmedLine = line.trim();
+                        if (trimmedLine === '' || trimmedLine.startsWith(':')) {
+                            continue;
+                        }
+                        
+                        let data = '';
+                        if (trimmedLine.startsWith('data: ')) {
+                            data = trimmedLine.slice(6).trim();
+                        } else if (trimmedLine.startsWith('data:')) {
+                            data = trimmedLine.slice(5).trim();
+                        } else {
+                            data = trimmedLine;
+                        }
+                        
+                        if (data === '[DONE]' || data === '') {
+                            continue;
+                        }
+                        
+                        try {
+                            const eventData = JSON.parse(data);
+                            if (eventData.type === 'message') {
+                                output.innerHTML += eventData.data;
+                                console.log('收到数据:', eventData.data);
+                            } else if (eventData.type === 'complete') {
+                                console.log('流式传输完成');
+                                return;
+                            } else if (eventData.type === 'error') {
+                                output.innerHTML = '错误: ' + eventData.data;
+                                return;
+                            }
+                        } catch (e) {
+                            console.warn('解析失败:', e, 'line:', trimmedLine);
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('请求失败:', error);
+                output.innerHTML = '请求失败: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

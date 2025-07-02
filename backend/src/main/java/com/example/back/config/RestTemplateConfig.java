@@ -1,0 +1,24 @@
+package com.example.back.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.web.client.RestTemplate;
+
+/**
+ * RestTemplate配置
+ */
+@Configuration
+public class RestTemplateConfig {
+
+    @Bean
+    public RestTemplate restTemplate() {
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        // 设置连接超时时间（毫秒）
+        factory.setConnectTimeout(10000);
+        // 设置读取超时时间（毫秒）- 增加到60秒以适应DeepSeek API
+        factory.setReadTimeout(60000);
+        
+        return new RestTemplate(factory);
+    }
+}
