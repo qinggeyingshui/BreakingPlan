@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">career-assistant</string>
+    <string name="title_activity_main">career-assistant</string>
+    <string name="package_name">com.careerassistant.breakingplan</string>
+    <string name="custom_url_scheme">com.careerassistant.breakingplan</string>
+</resources>

@@ -1,74 +1,88 @@
-# BreakPlan 职业探索平台
+# Career Assistant
 
-一个面向职业发展的轻量级探索网站，旨在帮助用户进行职业兴趣测评、职业信息查询与数据可视化分析。
+一个基于 Vue.js 和 Capacitor 的职业助手应用，提供霍兰德职业兴趣测评和职业咨询功能。
 
----
+## 功能特性
 
-## 🚀 快速开始
+- 🎯 **霍兰德职业兴趣测评**: 科学的职业兴趣评估工具
+- 📊 **可视化结果展示**: 使用 ECharts 展示测评结果
+- 💬 **智能问答系统**: 职业相关问题咨询
+- 📱 **跨平台支持**: 支持 Web 和 Android 平台
+- 🎨 **现代化UI**: 基于 Element Plus 的美观界面
 
-确保你已经安装好 [Node.js](https://nodejs.org/)（建议版本 ≥ 16）
+## 项目结构
 
-### 1. 安装依赖
-
-```bash
-npm install
+```
+BreakingPlan/
+├── career-assistant/
+│   └── frontend/          # Vue.js 前端应用
+│       ├── src/
+│       ├── public/
+│       └── package.json
+├── android/               # Android 平台代码
+├── capacitor.config.json  # Capacitor 配置
+└── package.json           # 根项目配置
 ```
 
-### 2. 启动项目
+## 技术栈
+
+- **前端**: Vue.js 3, Element Plus, Vue Router, Vuex
+- **图表**: ECharts
+- **移动端**: Capacitor
+- **构建工具**: Vite
+- **UI组件**: Element Plus
+
+## 开发环境要求
+
+- Node.js 16+
+- npm 或 yarn
+- Android Studio (用于Android开发)
+
+## 安装和运行
+
+### 安装依赖
 
 ```bash
+# 安装根目录依赖
+npm install
+
+# 安装前端依赖
+cd career-assistant/frontend
+npm install
+cd ../..
+```
+
+### 开发模式
+
+```bash
+# 启动前端开发服务器
 npm run dev
 ```
 
-打开浏览器访问
+### 构建项目
 
-### 🔐 登录说明
+```bash
+# 构建前端并复制到 Capacitor
+npm run build
+```
 
-- 登录账号：任意
-- 登录密码：`123456`（固定密码，仅用于前端演示）
+### 预览构建结果
 
----
+```bash
+npm run preview
+```
 
-## 📦 当前功能模块
+## Android 开发
 
-- ✅ 网站入口页（欢迎页）
-- ✅ 用户登录页
-- ✅ 用户注册页
-- ✅ 功能引导页
-- ✅ 三个基本功能页面（测评、AI问答、结果分析）
+确保已安装 Android Studio，然后：
 
----
+```bash
+# 添加 Android 平台（如果尚未添加）
+npx cap add android
 
-## 🛠️ 项目技术栈
+# 同步代码到 Android
+npx cap sync android
 
-- 前端框架：Vue  + Vite
-- UI 组件库：Element Plus
-- 可视化：ECharts
-
----
-
-## 🗺️ 项目开发规划
-
-### ✅ 当前阶段（已完成）
-
-- [x] 登录 / 注册界面基本构建
-- [x] 静态前端功能初步整合
-- [x] 统一固定密码模拟登录
-- [x] 添加功能引导视图
-### 🔄 下一阶段（开发中）
-
-- [ ] 添加用户数据库（MySQL）
-- [ ] 后端注册与登录逻辑（Spring Boot）
-- [ ] 接入 JWT 鉴权机制
-- [ ] 用户登录状态持久化与路由守卫
-- [ ] 测评数据写入数据库
-- [ ] 丰富网站入口页面
-
-
-## 💡 联系与贡献
-
-如你对本项目有建议或想参与开发，欢迎提 issue 或 pull request！
-
----
-
-> 本项目为学习与教学用途构建，未来将支持职业推荐算法、用户成长记录等智能功能。
+# 在 Android Studio 中打开
+npx cap open android
+```

@@ -1,0 +1,26 @@
+{
+  "name": "career-assistant",
+  "version": "1.0.0",
+  "description": "一个基于 Vue.js 和 Capacitor 的职业助手应用",
+  "main": "index.js",
+  "keywords": [
+    "career",
+    "assessment",
+    "holland",
+    "vue",
+    "capacitor",
+    "mobile"
+  ],
+  "author": "Career Assistant Team",
+  "license": "MIT",
+  "scripts": {
+    "build": "cd career-assistant/frontend && npm run build && cd ../.. && npx cap copy",
+    "dev": "cd career-assistant/frontend && npm run dev",
+    "preview": "cd career-assistant/frontend && npm run preview"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
