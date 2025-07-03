@@ -3,6 +3,11 @@ import { createStore } from 'vuex'
 const store = createStore({
   state() {
     return {
+      // 用户认证相关状态
+      user: null,
+      token: localStorage.getItem('token') || null,
+      loading: false,
+      
       // 霍兰德测评相关状态
       hollandTest: {
         currentStep: 'intro', // intro, test, result
@@ -22,6 +27,30 @@ const store = createStore({
   },
   
   mutations: {
+    // 用户认证相关mutations
+    setLoading(state, loading) {
+      state.loading = loading;
+    },
+    
+    setUser(state, user) {
+      state.user = user;
+    },
+    
+    setToken(state, token) {
+      state.token = token;
+      if (token) {
+        localStorage.setItem('token', token);
+      } else {
+        localStorage.removeItem('token');
+      }
+    },
+    
+    logout(state) {
+      state.user = null;
+      state.token = null;
+      localStorage.removeItem('token');
+    },
+    
     // 设置当前测评步骤
     setCurrentStep(state, step) {
       state.hollandTest.currentStep = step;
@@ -64,6 +93,77 @@ const store = createStore({
   },
   
   actions: {
+    // 用户登录
+    async login({ commit }, loginData) {
+      commit('setLoading', true);
+      try {
+        const response = await fetch('http://localhost:8888/api/user/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(loginData)
+        });
+        
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.message || '登录失败');
+        }
+        
+        const result = await response.json();
+        
+        if (result.code !== 200) {
+          throw new Error(result.message || '登录失败');
+        }
+        
+        // 保存token和用户信息
+        commit('setToken', result.data.token);
+        commit('setUser', result.data.user);
+        
+        return result.data;
+      } catch (error) {
+        throw error;
+      } finally {
+        commit('setLoading', false);
+      }
+    },
+    
+    // 用户注册
+    async register({ commit }, registerData) {
+      commit('setLoading', true);
+      try {
+        const response = await fetch('http://localhost:8888/api/user/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(registerData)
+        });
+        
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.message || '注册失败');
+        }
+        
+        const result = await response.json();
+        
+        if (result.code !== 200) {
+          throw new Error(result.message || '注册失败');
+        }
+        
+        return result.data;
+      } catch (error) {
+        throw error;
+      } finally {
+        commit('setLoading', false);
+      }
+    },
+    
+    // 用户登出
+    logout({ commit }) {
+      commit('logout');
+    },
+    
     // 开始测评
     startTest({ commit }) {
       commit('resetTest');

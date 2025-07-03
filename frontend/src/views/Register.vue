@@ -41,11 +41,11 @@
           ></el-input>
         </el-form-item>
         
-        <el-form-item prop="studentId">
+        <el-form-item prop="name">
           <el-input 
-            v-model="registerForm.studentId" 
-            placeholder="学号" 
-            prefix-icon="Ticket"
+            v-model="registerForm.name" 
+            placeholder="姓名" 
+            prefix-icon="User"
           ></el-input>
         </el-form-item>
         
@@ -85,7 +85,7 @@ export default {
       password: '',
       confirmPassword: '',
       email: '',
-      studentId: ''
+      name: ''
     })
     
     const validatePass = (rule, value, callback) => {
@@ -125,41 +125,30 @@ export default {
         { required: true, message: '请输入邮箱地址', trigger: 'blur' },
         { type: 'email', message: '请输入正确的邮箱地址', trigger: 'blur' }
       ],
-      studentId: [
-        { required: true, message: '请输入学号', trigger: 'blur' },
-        { pattern: /^\d{7,12}$/, message: '学号格式不正确', trigger: 'blur' }
+      name: [
+        { required: true, message: '请输入姓名', trigger: 'blur' },
+        { min: 2, max: 20, message: '长度在 2 到 20 个字符', trigger: 'blur' }
       ]
     }
     
     const loading = computed(() => store.state.loading)
     
-    // const handleRegister = () => {
-    //   registerFormRef.value.validate(async (valid) => {
-    //     if (!valid) return
-    //
-    //     try {
-    //       // 移除确认密码字段，后端不需要
-    //       const { confirmPassword, ...userData } = registerForm
-    //
-    //       await store.dispatch('register', userData)
-    //       ElMessage.success('注册成功，请登录')
-    //       router.push('/login')
-    //     } catch (error) {
-    //       ElMessage.error(error.response?.data?.message || '注册失败，请稍后再试')
-    //     }
-    //   })
-    // }
     const handleRegister = () => {
-      registerFormRef.value.validate((valid) => {
-        if (!valid) return;
+      registerFormRef.value.validate(async (valid) => {
+        if (!valid) return
 
-        // 模拟后端注册成功
-        setTimeout(() => {
-          console.log('模拟注册数据:', registerForm);
-          ElMessage.success('注册成功，请登录');
-          router.push('/login');
-        }, 1000);
-      });
+        try {
+           // 移除确认密码字段，后端不需要，并添加默认角色
+           const { confirmPassword, ...userData } = registerForm
+           userData.role = 'STUDENT' // 设置默认角色为学生
+
+           await store.dispatch('register', userData)
+          ElMessage.success('注册成功，请登录')
+          router.push('/login')
+        } catch (error) {
+          ElMessage.error(error.message || '注册失败，请稍后再试')
+        }
+      })
     }
 
 

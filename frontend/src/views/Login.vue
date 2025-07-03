@@ -84,74 +84,24 @@ export default {
       }
     })
     
-    // const handleLogin = () => {
-    //   loginFormRef.value.validate(async (valid) => {
-    //     if (!valid) return
-    //
-    //     try {
-    //       await store.dispatch('login', loginForm)
-    //
-    //       // 如果选择记住我，保存用户名到本地存储
-    //       if (rememberMe.value) {
-    //         localStorage.setItem('rememberedUsername', loginForm.username)
-    //       } else {
-    //         localStorage.removeItem('rememberedUsername')
-    //       }
-    //
-    //       ElMessage.success('登录成功')
-    //       router.push('/student/dashboard')
-    //     } catch (error) {
-    //       ElMessage.error(error.response?.data?.message || '登录失败，请检查用户名和密码')
-    //     }
-    //   })
-    // }
     const handleLogin = () => {
       loginFormRef.value.validate(async (valid) => {
         if (!valid) return
 
         try {
-          // 模拟网络延迟
-          await new Promise(resolve => setTimeout(resolve, 1000))
+          await store.dispatch('login', loginForm)
 
-          // 模拟不同角色的登录逻辑
-          if (loginForm.username && loginForm.password === '123456') {
-            // 模拟保存用户名
-            if (rememberMe.value) {
-              localStorage.setItem('rememberedUsername', loginForm.username)
-            } else {
-              localStorage.removeItem('rememberedUsername')
-            }
-            
-            // 根据用户名判断角色并跳转到相应页面
-            let role = ''
-            let redirectPath = ''
-            
-            if (loginForm.username === 'admin') {
-              role = 'ADMIN'
-              redirectPath = '/home'
-            } else if (loginForm.username === 'teacher') {
-              role = 'TEACHER'
-              redirectPath = '/home' // 暂时使用学生页面，实际项目中应该有教师页面
-            } else {
-              role = 'STUDENT'
-              redirectPath = '/home'
-            }
-            
-            ElMessage.success('登录成功')
-            store.commit('setUser', { 
-              username: loginForm.username,
-              role: role
-            })
-            router.push(redirectPath).then(() => {
-              console.log('✅ 页面跳转成功')
-            }).catch(err => {
-              console.error('❌ 路由跳转失败：', err)
-            })
+          // 如果选择记住我，保存用户名到本地存储
+          if (rememberMe.value) {
+            localStorage.setItem('rememberedUsername', loginForm.username)
           } else {
-            ElMessage.error('用户名或密码错误')
+            localStorage.removeItem('rememberedUsername')
           }
+
+          ElMessage.success('登录成功')
+          router.push('/home')
         } catch (error) {
-          ElMessage.error('模拟登录异常，请稍后再试')
+          ElMessage.error(error.message || '登录失败，请检查用户名和密码')
         }
       })
     }
