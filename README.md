@@ -24,10 +24,10 @@ npm run dev
 
 本项目使用 MySQL 作为数据库，数据库结构与初始数据已在 SQL 脚本中定义。
 
-#### 步骤：
 
  **运行初始化脚本**
    - 找到以下路径下的 SQL 文件：
+     
      ```
      backend/src/main/resources/db/db.sql
      ```
@@ -37,10 +37,9 @@ npm run dev
 ### 3.连接deepseek
 
 
-#### 步骤：
-
  **运行初始化脚本**
    - 找到以下路径下的配置文件：
+     
      ```
      backend/src/main/resources/application.yml
      ```
